@@ -1,8 +1,7 @@
-O projeto SecureFlow estabelece um plano de segurança fundamental para uma API de gestão de pedidos criada em Node.js com Express. A finalidade é salvaguardar as informações e limitar o acesso somente ao front-end oficial da organização.
+O projeto SecureFlow visa proteger uma API de gerenciamento de pedidos construída em Node.js com Express. O objetivo principal é blindar os dados e garantir que apenas o front-end oficial da organização tenha acesso.
 
-Primeiramente, o CORS foi configurado para permitir somente o domínio http://frontend.secureflow.com. Essa medida assegura que apenas o site autorizado possa utilizar a API, impedindo acessos de fontes externas.
+Para isso, foram implementadas diversas medidas de segurança:
 
-A autenticação por token foi implementada para proteger os endpoints sensíveis. Para acessar os pedidos, o cliente deve fornecer o token adequado no cabeçalho Authorization. Isso distingue a autenticação (confirmar a identidade do usuário) da autorização (determinar o que o usuário pode acessar). Dessa forma, apenas usuários autenticados têm acesso à consulta dos dados.
-Também foi implementado um sistema básico de monitoramento, que registra todas as solicitações recebidas em logs. Registros são feitos de tentativas de acesso não autorizado, o que possibilita a identificação de atividades suspeitas e potenciais ataques. Durante os testes, acessos sem token ou com token inválido foram rejeitados com erro 401, ao passo que acessos com token válido foram aceitos sem problemas.
-
-Com essas camadas de segurança — CORS restrito, autenticação/autorização e monitoramento — a API se torna mais robusta e capaz de identificar e minimizar riscos.
+CORS Restrito: A API foi configurada para aceitar solicitações apenas do domínio http://frontend.secureflow.com. Isso impede que outros sites utilizem a API, garantindo que apenas o front-end autorizado possa interagir com ela.
+Autenticação por Token: Para acessar informações confidenciais, como os pedidos, é necessário apresentar um token válido no cabeçalho Authorization. Isso garante que apenas usuários autenticados e autorizados possam consultar os dados. A autenticação verifica a identidade do usuário, enquanto a autorização define o que ele pode acessar.
+Monitoramento de Acesso: Um sistema de monitoramento registra todas as solicitações recebidas, incluindo tentativas de acesso não autorizado. Esse registro permite identificar atividades suspeitas e potenciais ameaças. Durante os testes, acessos sem token ou com token inválido resultaram em erro 401, enquanto acessos com token válido foram permitidos sem problemas.
